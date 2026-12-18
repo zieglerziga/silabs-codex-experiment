@@ -41,3 +41,42 @@ disables the SLC cache. For fresh example discovery on a similarly affected
 host, set that variable before starting the tool locator. Check that the
 generated project includes the radio board, MCU and NCP transport even if
 SLC reports success.
+
+## Program and check the WSTK
+
+Use the mounted radio board with the power switch on AEM, the debugger in
+MCU mode, and read/write access to the J-Link USB device and VCOM. Close
+terminal programs using the serial port. Both targets require Python 3.
+After a successful `make ncp`, identify the probe and VCOM from the repository
+root.
+
+```sh
+"$(slt where commander)/commander" adapter list
+ls -l /dev/serial/by-id/
+```
+
+Set `probe_serial` to the numeric J-Link serial and `vcom_path` to its full
+VCOM device path. Then run
+
+```sh
+make ncp-flash WSTK_SN="$probe_serial"
+make ncp-check NCP_PORT="$vcom_path"
+```
+
+`ncp-flash` writes the last successful NCP build, verifies it and resets the
+MCU. It refuses to flash the external debug port or a different board or part.
+The separate `make flash` target programs the scanner.
+
+The Linux check uses Python 3 and the standard library. It issues
+`system_hello` and `system_get_version`, avoiding changes to the Bluetooth
+configuration. On the tested kit the stack returned 11.1.2 build 0.
+
+## Observations on CachyOS
+
+SLC 6.0.25 logged `Unknown peripheral None` during pin generation and
+the generated CMake toolchain invoked `slt where` without a package ID.
+The build specifies the Arm GCC directory explicitly. The generated UART
+settings and live BGAPI responses confirmed the VCOM path. The optional
+`mcp-config init-project` step rejected the installed packages because
+their manifests lacked configuration hooks. The user-level MCP servers
+handled project discovery, generation and compilation.

@@ -16,6 +16,18 @@ The 252,548-byte binary matched the MCP example build byte for byte. The
 readability and embedded reviews found no blocking defects. Follow-up edits
 clarified the bare-metal hooks, build diagnostics and scanner flash target.
 
+Hardware verification passed with `make ncp-flash` and `make ncp-check`.
+Commander verified flash and reset the target. At 115200 baud with RTS/CTS,
+BGAPI system_hello succeeded and system_get_version returned 11.1.2 build 0.
+The binary SHA-256 is
+`e928cbb64aae46d19921da9e5c54c37cd5820094b7480d876f7c5e46537f9d72`.
+
+The second readability and embedded reviews found no blocking defects.
+The port error message and Python prerequisites were clarified. `make verify`
+passed 36 Python tests, C host tests, sanitizers and formatting checks. The
+new host tests cover BGAPI event handling, error responses and refusal to
+program an external debug target.
+
 ## Scanner history
 
 ## Goal
