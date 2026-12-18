@@ -1,0 +1,4 @@
+version = "0"
+
+[dependency]
+simplicity-sdk = "2026.6.2"

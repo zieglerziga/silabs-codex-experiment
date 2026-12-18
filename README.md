@@ -1,5 +1,8 @@
 # EFR32MG21 BLE RTT Scanner
 
+For the separate [Bluetooth NCP project](firmware/bt_ncp/README.md), use
+`make ncp`. The scanner instructions below apply only to the scanner.
+
 This repository contains an observability-first Silicon Labs proof of concept
 for the BRD4181A radio board on a BRD4001A mainboard. The firmware passively
 scans BLE legacy advertisements, tracks devices in bounded memory, suppresses

@@ -1,6 +1,22 @@
 # Project Status
 
-Last updated: 2026-09-25 (Europe/Budapest)
+Last updated 2026-12-18 (Europe/Budapest)
+
+## Bluetooth NCP on BRD4181A
+
+The separate [NCP project](../firmware/bt_ncp/README.md) uses the public
+Simplicity AI SDK and Simplicity SDK 2026.6.2. Commander identified the
+BRD4001A, BRD4181A and EFR32MG21A010F1024IM32. The AI SDK generated and
+built the bare-metal example with its tool locator and CMake server.
+The project-local MCP initialization command reported missing package
+configuration hooks. The installed user-level servers worked directly.
+
+Build checks passed with `make ncp` and `make verify` (SLT CMake on PATH).
+The 252,548-byte binary matched the MCP example build byte for byte. The
+readability and embedded reviews found no blocking defects. Follow-up edits
+clarified the bare-metal hooks, build diagnostics and scanner flash target.
+
+## Scanner history
 
 ## Goal
 

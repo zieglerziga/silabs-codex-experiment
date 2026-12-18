@@ -1,11 +1,12 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help check test sanitize format format-check verify workflow-check actions-audit generate-firmware prepare-sdk prepare-ci-sdk firmware docker-image docker-verify docker-firmware flash rtt clean
+.PHONY: ncp help check test sanitize format format-check verify workflow-check actions-audit generate-firmware prepare-sdk prepare-ci-sdk firmware docker-image docker-verify docker-firmware flash rtt clean
 
 RTT_SECONDS ?= 10
 
 help:
 	@echo "Targets:"
+	@echo "  ncp  Generate and build the BRD4181A Bluetooth NCP"
 	@echo "  check  Configure and compile host-side code with strict warnings"
 	@echo "  test   Configure, compile, and run host-side tests"
 	@echo "  sanitize  Run host tests with address/undefined sanitizers"
@@ -21,9 +22,12 @@ help:
 	@echo "  docker-image  Build the pinned open-source build image"
 	@echo "  docker-verify  Run host verification in the build image"
 	@echo "  docker-firmware  Build firmware with the SDK mounted read-only"
-	@echo "  flash  Program the connected BRD4181A and reset it"
+	@echo "  flash  Program the BLE scanner on BRD4181A and reset it"
 	@echo "  rtt  Capture RTT output (RTT_SECONDS=10 by default)"
 	@echo "  clean  Remove repository build output"
+
+ncp:
+	@./scripts/build_bt_ncp.sh
 
 check:
 	@./scripts/host_checks.sh check
